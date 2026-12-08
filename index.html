@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="theme-color" content="#10251d" />
   <title>Barbearia Jonas</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    :root{--bg:#090909;--card:#141414;--line:#292929;--text:#fff;--muted:#aaa;--gold:#d8b15c}
+    :root{--bg:#0b1712;--card:#14251d;--line:#315342;--text:#fff9ed;--muted:#c2c8bd;--gold:#e4bd68;--red:#b94243;--green:#2d7651}
     body{
       min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--text);
       background:
-        radial-gradient(circle at 50% 0%,#282015 0,transparent 35%),
-        linear-gradient(160deg,#050505,#111 55%,#050505);
+        radial-gradient(circle at 50% 0%,rgba(178,58,62,.28) 0,transparent 31%),
+        radial-gradient(circle at 10% 35%,rgba(43,111,76,.23) 0,transparent 34%),
+        linear-gradient(160deg,#09140f,#14271e 55%,#09140f);
       display:flex;justify-content:center;padding:34px 18px;
     }
+    body::before{content:"❄      ✦       ❄       ✦      ❄";position:fixed;top:12px;left:0;width:100%;color:rgba(255,249,237,.38);font-size:17px;letter-spacing:16px;pointer-events:none;white-space:nowrap;overflow:hidden}
     .page{width:100%;max-width:480px;text-align:center}
     .logo-wrap{
       width:142px;height:142px;margin:0 auto 18px;border-radius:50%;
-      padding:4px;background:linear-gradient(135deg,#f0d28b,#8e682d,#f0d28b);
-      box-shadow:0 12px 45px #000;
+      padding:4px;background:linear-gradient(135deg,#e7c978,#a7353a,#34754f,#e7c978);
+      box-shadow:0 12px 45px rgba(0,0,0,.45),0 0 24px rgba(224,190,104,.15);
     }
     .main-logo{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#111}
     h1{
@@ -28,26 +30,29 @@ font-size:38px;
 letter-spacing:2px;
 margin-bottom:7px;
 text-transform:uppercase;
-background:linear-gradient(90deg,#f5d98b,#b8862c,#ffe9a8);
+      background:linear-gradient(90deg,#f4d88c,#fff3d1,#d64f50,#f4d88c);
 -webkit-background-clip:text;
 color:transparent;
 text-shadow:0 5px 20px rgba(216,177,92,.35);
 }
     .subtitle{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    .holiday-tag{display:inline-block;margin:10px 0 0;padding:6px 12px;border:1px solid rgba(228,189,104,.38);border-radius:999px;background:rgba(185,66,67,.16);color:#f2d995;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
     .desc{color:var(--muted);font-size:15px;line-height:1.55;margin:14px auto 27px;max-width:390px}
     .links{display:grid;gap:14px}
     .link{
-      display:flex;align-items:center;text-decoration:none;color:#fff;background:rgba(20,20,20,.92);
+      display:flex;align-items:center;text-decoration:none;color:#fff9ed;background:rgba(20,37,29,.94);
       border:1px solid var(--line);border-radius:18px;padding:12px 15px;min-height:78px;
       box-shadow:0 8px 25px rgba(0,0,0,.28);transition:.2s ease;text-align:left;
     }
-    .link:hover,.link:active{transform:translateY(-2px);border-color:#80662f;background:#191919}
+    .link:hover,.link:active{transform:translateY(-2px);border-color:var(--gold);background:#1b3428}
     .icon{width:52px;height:52px;object-fit:cover;border-radius:14px;margin-right:15px;flex:0 0 auto}
     .content{min-width:0;flex:1}
     .name{font-size:17px;font-weight:800;margin-bottom:4px}
-    .hint{font-size:13px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hint{font-size:13px;color:#c2c8bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .arrow{font-size:25px;color:var(--gold);padding-left:10px}
-    footer{margin-top:30px;color:#666;font-size:12px}
+    #horarioBox{background:rgba(20,37,29,.94)!important;border-color:#315342!important}
+    #modalPrecos{background:#0b1712!important}
+    footer{margin-top:30px;color:#c2ad78;font-size:12px}
   </style>
 </head>
 <body>
@@ -66,6 +71,7 @@ filter:drop-shadow(0 5px 10px rgba(216,177,92,.6));
 ">♛</div>
 <h1>Barbearia Jonas</h1>
     <div class="subtitle" style="letter-spacing:5px;">BARBEARIA PREMIUM</div>
+    <div class="holiday-tag">✦ Especial de Natal ✦</div>
     <p class="desc">Corte, estilo e atendimento de qualidade. Entre em contato ou encontre a barbearia pelos links abaixo.</p>
 
     <section class="links">
@@ -110,7 +116,7 @@ filter:drop-shadow(0 5px 10px rgba(216,177,92,.6));
 </section>
 
     <div id="modalPrecos" style="display:none;position:fixed;inset:0;background:#090909;z-index:999;padding:15px;overflow:auto;">
-      <button onclick="fecharPrecos()" style="position:fixed;top:15px;left:15px;background:#d8b15c;color:#111;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;z-index:1000;">← Voltar</button>
+      <button onclick="fecharPrecos()" style="position:fixed;top:15px;left:15px;background:#e4bd68;color:#102019;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;z-index:1000;">← Voltar</button>
       <img src="precos.png" alt="Tabela de preços" style="display:block;max-width:100%;margin:70px auto 20px;border-radius:15px;">
     </div>
 
@@ -125,7 +131,7 @@ filter:drop-shadow(0 5px 10px rgba(216,177,92,.6));
         <div id="statusHorario" style="font-size:24px;font-weight:900;margin-top:8px;color:#d8b15c;">VERIFICANDO...</div>
         <div id="proximoHorario" style="font-size:14px;color:#aaa;margin-top:8px;"></div>
       </div>
-<footer>© Barbearia Jonas</footer>
+<footer>Boas festas e um Natal cheio de estilo!<br>© Barbearia Jonas</footer>
   </main>
 
 
