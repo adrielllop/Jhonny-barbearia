@@ -2,369 +2,1287 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111412" />
-  <meta name="description" content="Barbearia Jonas — cortes, estilo e atendimento de qualidade. Entre em contato, veja os preços e encontre nossa localização." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07110c" />
+  <meta name="description" content="Barbearia Jonas — edição de Natal. Atendimento por ordem de chegada. Veja a tabela de preços, os horários e como chegar." />
+  <meta property="og:title" content="Barbearia Jonas | Corte & Estilo" />
+  <meta property="og:description" content="Corte preciso. Presença marcante. Atendimento por ordem de chegada." />
+  <meta property="og:image" content="foto-praia.jpg" />
   <title>Barbearia Jonas | Corte & Estilo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       color-scheme: dark;
-      --bg: #111412;
-      --surface: #191e1a;
-      --surface-hover: #202720;
-      --line: rgba(199, 155, 94, .25);
-      --text: #f5f1e9;
-      --muted: #a9ada6;
-      --accent: #c79b5e;
-      --accent-light: #e0bd87;
-      --green: #31483a;
-      --shadow: 0 18px 48px rgba(0, 0, 0, .28);
+      --night: #07110c;
+      --pine: #0d2218;
+      --pine-2: #143324;
+      --red: #b3202a;
+      --red-deep: #7a1018;
+      --red-glow: #e23a46;
+      --gold: #d8aa5b;
+      --gold-light: #f2d598;
+      --cream: #f7eedb;
+      --muted: #b8bdb0;
+      --line: rgba(216, 170, 91, .28);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Jost", "Segoe UI", Arial, Helvetica, sans-serif;
+      --bar: clamp(30px, 5.5vh, 58px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { min-height: 100%; scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--night); }
     body {
       min-height: 100vh;
-      padding: 44px 20px 32px;
-      display: flex;
-      justify-content: center;
-      color: var(--text);
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(ellipse at 50% -15%, rgba(69, 91, 71, .34), transparent 48%),
-        radial-gradient(ellipse at 100% 70%, rgba(143, 100, 52, .09), transparent 35%),
-        var(--bg);
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--night);
+      -webkit-font-smoothing: antialiased;
+    }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+    /* granulação de filme sobre a página inteira */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: .07;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     }
 
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .page { width: 100%; max-width: 470px; text-align: center; }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 25px;
-      color: var(--accent-light);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    #neve { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; }
+
+    /* ============ CENA 1 · ABERTURA ============ */
+    .hero {
+      position: relative;
+      min-height: max(100svh, 820px);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--night);
     }
-    .brand-mark::before, .brand-mark::after {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--accent);
-      opacity: .75;
-    }
-    .logo-wrap {
-      width: 126px;
-      height: 126px;
-      margin: 0 auto 21px;
-      padding: 4px;
-      border: 1px solid rgba(224, 189, 135, .65);
-      border-radius: 50%;
-      background: linear-gradient(145deg, #d9b57c, #344939 58%, #8e663a);
-      box-shadow: 0 12px 38px rgba(0, 0, 0, .38), 0 0 0 8px rgba(255, 255, 255, .025);
-    }
-    .main-logo {
+    .hero-photo { position: absolute; inset: 0 0 12% 0; z-index: -3; overflow: hidden; }
+    .hero-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(180deg, rgba(13, 34, 24, .55), rgba(60, 14, 20, .25) 60%, rgba(13, 34, 24, .5)); }
+    .hero-photo img {
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 50%;
       object-fit: cover;
-      background: #171a17;
+      object-position: 50% 8%;
+      transform-origin: 50% 30%;
+      filter: saturate(.92) contrast(1.08) brightness(.82);
+      animation: zoomLento 16s cubic-bezier(.2, .6, .2, 1) both;
     }
-    .eyebrow {
-      margin-bottom: 8px;
-      color: var(--accent-light);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
+    @keyframes zoomLento { from { transform: scale(1.16); } to { transform: scale(1); } }
+
+    /* gradação de cor: sombra verde-pinheiro, brilho quente vermelho/dourado */
+    .hero-grade {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(7, 17, 12, .75), transparent 70%),
+        radial-gradient(ellipse 70% 40% at 15% 30%, rgba(226, 58, 70, .20), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 25%, rgba(242, 213, 152, .16), transparent 70%),
+        linear-gradient(180deg, transparent 34%, rgba(7, 17, 12, .78) 58%, var(--night) 86%);
     }
-    h1 {
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(31px, 8vw, 39px);
-      font-weight: 500;
-      letter-spacing: .3px;
-      line-height: 1.12;
+    .hero::before { /* vinheta */
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      box-shadow: inset 0 0 160px 40px rgba(0, 0, 0, .65);
     }
-    .subtitle {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3.2px;
-      text-transform: uppercase;
+
+    /* tarjas de cinema */
+    .bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      height: var(--bar);
+      background: #000;
+      animation: tarja 1.4s cubic-bezier(.7, 0, .2, 1) both;
     }
-    .ornament {
+    .bar-top { top: 0; transform-origin: top; }
+    .bar-bottom {
+      bottom: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: var(--night);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      letter-spacing: .5px;
+      transform-origin: bottom;
+    }
+    @keyframes tarja { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+    .floresta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--bar);
+      z-index: 2;
+      height: 96px;
+      background-repeat: repeat-x;
+      background-position: bottom center;
+      background-size: auto 100%;
+      pointer-events: none;
+    }
+
+    /* pisca-pisca */
+    .guirlanda { position: absolute; top: 0; left: 0; right: 0; z-index: 5; height: 70px; pointer-events: none; }
+    .guirlanda svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .fio { fill: none; stroke: #0b0f0c; stroke-width: 2; }
+    .bulbo { animation: pisca 2.6s ease-in-out infinite; filter: drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c)); }
+    @keyframes pisca { 0%, 100% { opacity: .45; } 45%, 60% { opacity: 1; } }
+
+    .hero-nav {
+      position: absolute;
+      top: calc(var(--bar) + 18px);
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      animation: surge 1s .9s ease both;
+    }
+    .marca { display: flex; align-items: center; gap: 12px; color: var(--cream); text-decoration: none; }
+    .logo-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(145deg, var(--gold-light), #3a5a45 55%, #8e663a);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .5);
+    }
+    .logo-wrap > * { border-radius: 50%; }
+    .monograma {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      background: radial-gradient(circle at 30% 25%, #1c4231, #0a1a12);
+    }
+    .main-logo { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: cover; background: #0a1a12; }
+    .marca-nome { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.1; }
+    .marca-nome small { display: block; color: var(--gold-light); font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .3px; opacity: .9; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
-      margin: 22px 0 16px;
-      color: var(--accent);
-      font-size: 11px;
+      min-height: 50px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--cream);
+      font: 600 15px/1 var(--sans);
+      letter-spacing: .3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
     }
-    .ornament::before, .ornament::after {
-      content: "";
-      width: 50px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(199, 155, 94, .6));
+    .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red {
+      border-color: rgba(242, 213, 152, .55);
+      background: linear-gradient(160deg, var(--red-glow), var(--red) 45%, var(--red-deep));
+      box-shadow: 0 10px 30px rgba(179, 32, 42, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
     }
-    .ornament::after { transform: rotate(180deg); }
-    .desc {
-      max-width: 355px;
-      margin: 0 auto 27px;
-      color: var(--muted);
+    .btn-red:hover { box-shadow: 0 14px 38px rgba(226, 58, 70, .55), inset 0 1px 0 rgba(255, 255, 255, .3); }
+    .btn-ghost { border-color: var(--line); background: rgba(7, 17, 12, .55); backdrop-filter: blur(6px); }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(20, 51, 36, .7); }
+    .btn-mini { min-height: 40px; padding: 0 16px; font-size: 13px; }
+
+    .hero-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--bar) + 78px);
+      z-index: 6;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 22px;
+      text-align: center;
+    }
+    .hero-copy > * { animation: surge 1.1s ease both; }
+    .hero-copy > :nth-child(1) { animation-delay: 1.2s; }
+    .hero-copy > :nth-child(2) { animation-delay: 1.45s; }
+    .hero-copy > :nth-child(3) { animation-delay: 1.7s; }
+    .hero-copy > :nth-child(4) { animation-delay: 1.95s; }
+    .hero-copy > :nth-child(5) { animation-delay: 2.2s; }
+    @keyframes surge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .edicao { color: var(--gold-light); font-family: var(--serif); font-size: 19px; font-style: italic; letter-spacing: .4px; }
+    h1 {
+      margin: 2px 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(54px, 15vw, 118px);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.5px;
+      background: linear-gradient(180deg, #fff6df 10%, var(--gold-light) 55%, #b88a45);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .65));
+    }
+    .subtitulo { color: var(--cream); font-size: clamp(16px, 4.4vw, 20px); font-weight: 500; text-shadow: 0 2px 14px rgba(0, 0, 0, .8); }
+    .contagem {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 20px;
+      padding: 9px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--cream);
       font-size: 14px;
-      line-height: 1.75;
+      background: rgba(7, 17, 12, .6);
+      backdrop-filter: blur(6px);
     }
-    .links { display: grid; gap: 11px; }
-    .link {
+    .contagem b { color: var(--gold-light); font-weight: 600; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .role {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--bar) + 20px);
+      z-index: 6;
+      display: grid;
+      gap: 4px;
+      justify-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      transform: translateX(-50%);
+      animation: surge 1s 2.6s ease both;
+    }
+    .role::after {
+      content: "";
+      width: 1px;
+      height: 22px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: desce 1.8s ease-in-out infinite;
+    }
+    @keyframes desce { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* ============ CENAS SEGUINTES ============ */
+    .cena {
+      position: relative;
+      padding: clamp(64px, 11vw, 120px) 20px;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(20, 51, 36, .8), transparent 70%),
+        var(--night);
+    }
+    .cena.alt {
+      background:
+        radial-gradient(ellipse 50% 50% at 90% 10%, rgba(179, 32, 42, .16), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 0% 100%, rgba(216, 170, 91, .10), transparent 70%),
+        var(--pine);
+    }
+    .miolo { max-width: 1040px; margin: 0 auto; }
+    .titulo-cena { max-width: 640px; margin: 0 auto clamp(32px, 6vw, 56px); text-align: center; }
+    .titulo-cena h2 {
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(34px, 8vw, 54px);
+      font-weight: 600;
+      line-height: 1.08;
+    }
+    .titulo-cena p { margin-top: 14px; color: var(--muted); font-size: 16px; }
+    .estrela { display: block; margin-bottom: 14px; color: var(--gold); font-size: 20px; }
+
+    /* "takes": etapas em tira de filme */
+    .takes { display: grid; gap: 18px; }
+    .take {
+      position: relative;
+      padding: 40px 22px 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: linear-gradient(170deg, rgba(20, 51, 36, .75), rgba(7, 17, 12, .9));
+    }
+    .take::before, .take::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, rgba(216, 170, 91, .38) 0 10px, transparent 10px 24px);
+      border-radius: 2px;
+    }
+    .take::before { top: 10px; }
+    .take::after { bottom: 10px; }
+    .take-n { color: var(--gold-light); font-family: var(--serif); font-size: 17px; font-style: italic; }
+    .take h3 { margin: 4px 0 8px; font-family: var(--serif); font-size: 29px; font-weight: 600; line-height: 1.1; }
+    .take p { color: var(--muted); font-size: 15px; }
+    .take .link-texto {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--gold);
+      color: var(--gold-light);
+      font: 500 14px var(--sans);
+      text-decoration: none;
+      background: none;
+      cursor: pointer;
+    }
+
+
+    /* preços */
+    .cardapio { max-width: 640px; margin: 0 auto; padding: 8px 22px 10px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(20, 51, 36, .8), rgba(7, 17, 12, .92)); }
+    .preco { display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(216, 170, 91, .16); }
+    .preco:last-of-type { border-bottom: 0; }
+    .preco-nome { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.1; }
+    .preco-nome small { display: block; margin-top: 3px; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 400; }
+    .preco-pontos { flex: 1; min-width: 14px; align-self: end; margin-bottom: 7px; border-bottom: 2px dotted rgba(216, 170, 91, .4); }
+    .preco-valor { color: var(--gold-light); font-family: var(--serif); font-size: 30px; font-weight: 700; white-space: nowrap; }
+    .preco.combo { margin: 10px -12px; padding: 20px 12px; border: 1px solid rgba(242, 213, 152, .5); border-radius: 14px; background: linear-gradient(115deg, var(--red-deep), var(--red) 75%, #c9303b); box-shadow: 0 12px 30px rgba(179, 32, 42, .3); }
+    .preco.combo .preco-nome small { color: rgba(247, 238, 219, .9); }
+    .preco.combo .preco-valor { color: #fff; font-size: 34px; }
+    .preco.combo .preco-pontos { border-color: rgba(255, 255, 255, .4); }
+    .preco-acao { display: flex; justify-content: center; padding: 18px 0 14px; }
+    .logo-final { display: block; width: min(340px, 78%); height: auto; margin: 0 auto 24px; mix-blend-mode: screen; }
+
+    /* canais */
+    .canais { display: grid; gap: 14px; }
+    .canal {
       position: relative;
       display: flex;
       align-items: center;
-      min-height: 76px;
-      padding: 12px 15px;
+      gap: 16px;
+      width: 100%;
+      min-height: 104px;
+      padding: 18px 18px 18px 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .08);
-      border-radius: 13px;
-      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--cream);
+      font: inherit;
       text-align: left;
       text-decoration: none;
-      background: linear-gradient(115deg, rgba(31, 39, 32, .98), rgba(24, 29, 25, .98));
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      background: linear-gradient(115deg, rgba(20, 51, 36, .9), rgba(10, 26, 18, .95));
+      cursor: pointer;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .link::before {
-      position: absolute;
-      inset: 13px auto 13px 0;
-      width: 2px;
-      border-radius: 0 3px 3px 0;
-      background: var(--accent);
-      content: "";
-      opacity: .85;
+    .canal:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 16px 36px rgba(0, 0, 0, .4); }
+    .canal.destaque {
+      border-color: rgba(242, 213, 152, .5);
+      background: linear-gradient(115deg, var(--red-deep), var(--red) 70%, #c9303b);
+      box-shadow: 0 14px 36px rgba(179, 32, 42, .35);
     }
-    .link:hover, .link:focus-visible {
-      transform: translateY(-2px);
-      border-color: rgba(199, 155, 94, .58);
-      outline: none;
-      background: var(--surface-hover);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, .24);
-    }
-    .icon {
+    .canal-icone {
+      display: grid;
       flex: 0 0 auto;
-      width: 48px;
-      height: 48px;
-      margin: 0 14px 0 4px;
-      border: 1px solid rgba(255, 255, 255, .1);
-      border-radius: 11px;
-      object-fit: cover;
-      background: #242a25;
-    }
-    .content { flex: 1; min-width: 0; }
-    .name { margin-bottom: 4px; font-size: 15px; font-weight: 700; letter-spacing: .15px; }
-    .hint { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-    .arrow { padding-left: 12px; color: var(--accent-light); font-family: Georgia, serif; font-size: 25px; line-height: 1; }
-    .price-button { width: 100%; font: inherit; cursor: pointer; }
-    #horarioBox {
-      margin: 21px 0 0;
-      padding: 19px 16px 17px;
+      place-items: center;
+      width: 56px;
+      height: 56px;
       border: 1px solid var(--line);
-      border-radius: 13px;
-      background: linear-gradient(145deg, rgba(35, 45, 37, .85), rgba(24, 29, 25, .95));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, .15);
+      border-radius: 50%;
+      color: var(--gold-light);
+      background: rgba(7, 17, 12, .55);
     }
-    .hours-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2.2px; }
-    #statusHorario { margin-top: 10px; color: var(--accent-light); font-family: Georgia, serif; font-size: 25px; letter-spacing: 1.2px; }
-    #proximoHorario { margin-top: 7px; color: var(--muted); font-size: 12px; }
-    footer { margin-top: 27px; color: #858a82; font-size: 11px; line-height: 1.8; }
-    footer span { color: var(--accent-light); }
+    .canal.destaque .canal-icone { border-color: rgba(242, 213, 152, .5); color: #fff; background: rgba(0, 0, 0, .22); }
+    .canal-icone svg { width: 27px; height: 27px; }
+    .canal-texto { flex: 1; min-width: 0; }
+    .canal-nome { display: block; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.1; }
+    .canal-desc { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .canal.destaque .canal-desc { color: rgba(247, 238, 219, .88); }
+    .canal-dado { display: block; margin-top: 6px; color: var(--gold-light); font-size: 13px; font-weight: 500; }
+    .canal.destaque .canal-dado { color: #fff; }
+    .canal-seta { color: var(--gold-light); font-family: var(--serif); font-size: 32px; line-height: 1; }
+    .canal.destaque .canal-seta { color: #fff; }
 
+    /* horários */
+    .horarios { display: grid; gap: 22px; align-items: start; }
+    .agora {
+      padding: 30px 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(150deg, rgba(20, 51, 36, .8), rgba(7, 17, 12, .9));
+    }
+    .agora-rotulo { color: var(--muted); font-size: 14px; }
+    #statusHorario {
+      display: block;
+      max-width: 100%;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 7vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    #statusHorario::before {
+      content: "";
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: pulso 2s ease-out infinite;
+    }
+    @keyframes pulso { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+    #proximoHorario { margin-top: 8px; color: var(--cream); font-size: 15px; }
+    .aviso-natal { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+
+    .tabela { width: 100%; border-collapse: collapse; }
+    .tabela th, .tabela td { padding: 15px 6px; border-bottom: 1px solid rgba(216, 170, 91, .16); font-size: 16px; text-align: left; }
+    .tabela th { color: var(--cream); font-weight: 500; }
+    .tabela td { color: var(--muted); text-align: right; }
+    .tabela tr.hoje th, .tabela tr.hoje td { color: var(--gold-light); font-weight: 600; }
+    .tabela tr.hoje th::after { content: " · hoje"; font-size: 13px; font-weight: 500; }
+    .tabela td.fechado { font-style: italic; opacity: .75; }
+
+    /* dúvidas */
+    .duvidas { display: grid; gap: 10px; max-width: 720px; margin: 0 auto; }
+    details { border: 1px solid var(--line); border-radius: 14px; background: rgba(7, 17, 12, .55); }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-family: var(--sans); font-size: 26px; font-weight: 400; transition: transform .25s ease; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details[open] { border-color: rgba(216, 170, 91, .5); }
+    details p { padding: 0 20px 20px; color: var(--muted); font-size: 15px; }
+    details a { color: var(--gold-light); }
+
+    /* encerramento */
+    .final { padding: 80px 20px 120px; text-align: center; background: linear-gradient(180deg, var(--pine), var(--night)); }
+    .final-frase { font-family: var(--serif); font-size: clamp(34px, 8vw, 56px); font-weight: 600; font-style: italic; line-height: 1.1; color: var(--gold-light); }
+    .final p { margin: 14px 0 26px; color: var(--muted); }
+    footer { margin-top: 44px; color: #858a82; font-size: 13px; line-height: 1.9; }
+    footer span { color: var(--gold-light); }
+
+    /* botão flutuante */
+    .flutuante {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .flutuante.visivel { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* tabela de preços (janela) */
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 20;
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
       overflow: auto;
-      background: rgba(7, 9, 8, .88);
-      backdrop-filter: blur(7px);
+      background: rgba(4, 9, 6, .9);
+      backdrop-filter: blur(8px);
     }
-    .modal.is-open { display: flex; }
+    .modal.is-open { display: flex; animation: surge .3s ease both; }
     .modal-panel {
       position: relative;
       width: min(100%, 760px);
       max-height: 92vh;
-      padding: 58px 14px 14px;
+      padding: 64px 14px 14px;
       overflow: auto;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #151916;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      background: #0e1c14;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
     }
-    .modal-close {
-      position: absolute;
-      top: 13px;
-      left: 13px;
-      min-height: 38px;
-      padding: 0 17px;
-      border: 1px solid rgba(199, 155, 94, .5);
-      border-radius: 7px;
-      color: var(--text);
-      font: 600 12px "Segoe UI", Arial, sans-serif;
-      letter-spacing: .4px;
-      background: #263329;
-      cursor: pointer;
+    .modal-close { position: absolute; top: 13px; left: 13px; }
+    .modal-titulo { position: absolute; top: 20px; right: 20px; color: var(--gold-light); font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .price-image { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 10px; }
+    .sem-preco { padding: 34px 12px 26px; color: var(--muted); text-align: center; }
+    .sem-preco p { margin-bottom: 20px; }
+
+    /* revelar cenas */
+    .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s ease; }
+    .js .rv.in { opacity: 1; transform: none; }
+
+    /* ============ TELAS MAIORES ============ */
+    @media (min-width: 700px) {
+      .canais { grid-template-columns: 1fr 1fr; }
+      .takes { grid-template-columns: repeat(3, 1fr); }
+      .horarios { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hero-nav { padding: 0 6vw; }
     }
-    .modal-close:hover, .modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .price-image { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 9px; }
+    @media (min-width: 900px) {
+      .hero-photo { inset: 0 0 0 36%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+      .hero-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(180deg, rgba(13, 34, 24, .55), rgba(60, 14, 20, .25) 60%, rgba(13, 34, 24, .5)); }
+    .hero-photo img { object-position: 50% 16%; }
+      .hero-grade { background:
+        radial-gradient(ellipse 50% 70% at 20% 55%, rgba(226, 58, 70, .16), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 95% 30%, rgba(242, 213, 152, .14), transparent 70%),
+        linear-gradient(180deg, rgba(7, 17, 12, .55), transparent 30%, transparent 62%, var(--night) 96%); }
+      .hero-copy { bottom: calc(var(--bar) + 110px); left: 6vw; right: auto; width: min(560px, 48vw); margin: 0; padding: 0; text-align: left; }
+      .acoes { justify-content: flex-start; }
+      .role { left: 6vw; transform: none; justify-items: start; }
+    }
     @media (max-width: 380px) {
-      body { padding: 32px 15px 25px; }
-      .logo-wrap { width: 112px; height: 112px; }
-      .link { min-height: 70px; padding: 10px 12px; }
-      .icon { width: 43px; height: 43px; margin-right: 11px; }
+      .marca-nome small { display: none; }
+      .btn { padding: 0 18px; }
+      .canal { gap: 12px; padding: 16px 14px; }
+      .canal-icone { width: 48px; height: 48px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .rv { opacity: 1; transform: none; }
+      #neve { display: none; }
     }
+
+:root[data-theme="light"]{color-scheme:light;--night:#f8f5ef;--pine:#eee8dc;--pine-2:#dfd5c3;--red:#c69239;--red-deep:#a87524;--red-glow:#f0d99e;--gold:#9b6e20;--gold-light:#805918;--cream:#29261f;--muted:#655e52;--line:rgba(132,96,30,.34)}
+:root[data-theme="light"] body{background:var(--night);color:var(--cream)}
+:root[data-theme="light"] .hero{background:var(--night)}
+:root[data-theme="light"] .hero-photo img{filter:saturate(.98) contrast(1.03) brightness(1.14)}
+:root[data-theme="light"] .hero-photo::after{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(8,12,14,.10),rgba(8,12,14,.12) 54%,rgba(8,12,14,.55))}
+:root[data-theme="light"] .hero-grade{background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(255,255,255,.08),transparent 70%),linear-gradient(180deg,transparent 30%,rgba(10,10,10,.20) 48%,rgba(10,10,10,.62) 72%,var(--night) 98%)}
+:root[data-theme="light"] .hero::before{box-shadow:inset 0 0 120px 24px rgba(0,0,0,.28)}
+:root[data-theme="light"] .hero .edicao,:root[data-theme="light"] .hero .subtitulo,:root[data-theme="light"] .hero .contagem{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.88)}
+:root[data-theme="light"] .hero h1{filter:drop-shadow(0 4px 20px rgba(0,0,0,.9))}
+:root[data-theme="light"] .hero .role{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+:root[data-theme="light"] .bar-top{background:var(--night)}
+:root[data-theme="light"] .cena{background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(155,110,32,.08),transparent 70%),var(--night)}
+:root[data-theme="light"] .cena.alt{background:linear-gradient(145deg,#eee8dc,#f3eee5)}
+:root[data-theme="light"] .take,:root[data-theme="light"] .cardapio,:root[data-theme="light"] .agora{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(238,232,220,.96));color:var(--cream)}
+:root[data-theme="light"] .canal:not(.destaque){background:linear-gradient(115deg,#fffdf8,#eee8dc);color:var(--cream)}
+:root[data-theme="light"] details{background:rgba(255,255,255,.72)}
+:root[data-theme="light"] .final{background:linear-gradient(180deg,var(--pine),var(--night))}
+:root[data-theme="light"] .modal{background:rgba(29,25,18,.74)}
+:root[data-theme="light"] .modal-panel{background:#fbf8f1}
+:root[data-theme="light"] .logo-final{mix-blend-mode:multiply}
+:root[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.22);color:var(--cream)}
+:root[data-theme="light"] .nav-dropdown{background:rgba(250,247,239,.98)}
+:root[data-theme="light"] .nav-dropdown a{color:#2c281f}
+:root[data-theme="light"] .nav-dropdown a:hover,:root[data-theme="light"] .nav-dropdown a:focus-visible{color:#704d12}
+:root[data-theme="light"] .cursor-spotlight{background:radial-gradient(280px circle at var(--pointer-x,-500px) var(--pointer-y,-500px),rgba(132,96,30,.14),transparent 72%)}
+
+/* Complementos de interação — mantêm a composição original do site */
+.nav-menu{position:relative;flex:0 0 auto;color:var(--bone,var(--cream))}
+.nav-menu>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,10,.38);color:inherit;font:600 13px/1 var(--s,var(--sans));letter-spacing:.02em;text-transform:none;list-style:none;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px)}
+.nav-menu>summary::-webkit-details-marker{display:none}
+.nav-menu>summary::after{content:"⌄";color:var(--gold,var(--gold2));font-size:17px;transition:transform .2s}
+.nav-menu[open]>summary::after{transform:rotate(180deg)}
+.nav-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:90;display:grid;gap:2px;min-width:170px;padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(12,13,17,.96);box-shadow:0 14px 36px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+.nav-dropdown a{display:block;padding:10px 12px;border-radius:9px;color:#f6f0e4;font:500 14px/1.3 var(--s,var(--sans));text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.nav-dropdown a:hover,.nav-dropdown a:focus-visible{background:rgba(201,162,74,.17);color:var(--gold2,var(--gold-light));transform:translateX(2px)}
+.theme-toggle{flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border:1px solid var(--line);font-size:19px;line-height:1}
+.theme-toggle span{display:block;transition:transform .35s}
+.theme-toggle:hover span{transform:rotate(35deg)}
+.btn.magnetic{transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);will-change:transform}
+.btn.magnetic:hover{transform:translate3d(var(--mag-x,0px),calc(var(--mag-y,0px) - 2px),0)}
+.tilt-card{transform-style:preserve-3d;will-change:transform;transition:transform .24s ease,box-shadow .3s ease}
+.tilt-card.tilt-active{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-2px)}
+.cursor-spotlight{position:fixed;inset:0;z-index:39;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--pointer-x,-500px) var(--pointer-y,-500px),rgba(201,162,74,.14),transparent 72%)}
+.custom-cursor{position:fixed;left:0;top:0;z-index:120;width:10px;height:10px;border:1px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none;opacity:0;background:rgba(201,162,74,.75);box-shadow:0 0 0 5px rgba(201,162,74,.13);transform:translate3d(-50%,-50%,0) scale(1);transition:width .16s,height .16s,background .16s,box-shadow .16s,opacity .16s;will-change:transform}
+.custom-cursor.is-hover{width:18px;height:18px;background:rgba(201,162,74,.34);box-shadow:0 0 0 7px rgba(201,162,74,.13)}
+.voltar-topo{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:76;display:grid;place-items:center;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border-color:var(--line);border-radius:50%;font-size:23px;font-weight:600;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .25s,visibility .25s,transform .25s,background .25s,color .25s}
+.voltar-topo.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+:where(a,button,summary,[role="button"]):focus-visible{scroll-margin:90px}
+@media (min-width:760px){.nav-menu.mobile-only{display:none}}
+@media (max-width:760px){#hd{gap:7px;padding:10px 12px}#hd .btn.mini{padding-inline:11px}.nav-menu>summary{min-height:38px;padding:0 10px}.theme-toggle{flex-basis:38px;width:38px;min-width:38px;height:38px;min-height:38px}}
+@media (max-width:430px){.hero-nav{gap:6px;padding-inline:12px}.hero-nav .logo-wrap{width:44px;height:44px}.hero-nav .marca{gap:7px}.hero-nav .marca-nome{font-size:17px}.hero-nav .btn-mini{min-height:38px;padding-inline:10px;font-size:12px}.hero-nav .nav-menu>summary{min-height:38px;padding-inline:8px;font-size:12px}.hero-nav .theme-toggle{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px}}
+@media (max-width:360px){.hero-nav .marca-nome{font-size:14px}.hero-nav .logo-wrap{width:39px;height:39px}.hero-nav .marca{gap:5px}.hero-nav .btn-mini{padding-inline:8px;font-size:11px}.hero-nav{gap:4px;padding-inline:9px}}
+.hero-nav.sticky-nav{position:fixed!important;inset:10px 12px auto!important;z-index:75!important;display:flex!important;max-width:1200px;margin-inline:auto;padding:8px 14px;border:1px solid rgba(201,162,74,.34);border-radius:16px;background:rgba(9,10,13,.88);box-shadow:0 12px 36px rgba(0,0,0,.26);backdrop-filter:blur(14px);animation:none!important;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .25s,visibility .25s,transform .25s}.hero-nav.sticky-nav.is-visible{opacity:1;visibility:visible;transform:none}@media (pointer:fine){.cursor-spotlight.is-active{opacity:1}html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor a,html.has-custom-cursor button,html.has-custom-cursor summary{cursor:none}}
+@media (pointer:coarse){.cursor-spotlight,.custom-cursor{display:none}.tilt-card{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.cursor-spotlight,.custom-cursor{display:none!important}.tilt-card,.btn.magnetic{transform:none!important}}
+
+
+/* Visual premium: retratos em fundos imersivos, molduras e brilho dourado */
+:root:not([data-theme="light"]) .foto img{filter:saturate(1.12) contrast(1.04) brightness(.98)}
+:root:not([data-theme="light"]) .hero-photo img{filter:saturate(1.08) contrast(1.04) brightness(.98)}
+:root:not([data-theme="light"]) .hero-photo::after{mix-blend-mode:multiply;background:linear-gradient(180deg,rgba(5,7,10,.24),rgba(10,10,12,.14) 52%,rgba(5,7,10,.60))}
+:root:not([data-theme="light"]) .hero-grade{background:radial-gradient(ellipse 70% 48% at 50% 24%,rgba(201,162,74,.11),transparent 72%),linear-gradient(180deg,rgba(5,7,10,.04) 0%,rgba(5,7,10,.06) 42%,rgba(5,7,10,.64) 78%,var(--night) 98%)}
+:root:not([data-theme="light"]) .hero::before{background:radial-gradient(ellipse 70% 46% at 58% 18%,rgba(201,162,74,.10),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(7,7,8,.08) 42%,rgba(7,7,8,.64) 78%,var(--ink) 98%);box-shadow:inset 0 0 95px 14px rgba(0,0,0,.22)}
+.hero-photo img,.foto img{transition:filter .6s ease,transform 1s ease}
+.btn-red,.ouro{box-shadow:0 12px 34px rgba(201,162,74,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-red:hover,.ouro:hover{box-shadow:0 18px 46px rgba(201,162,74,.42),inset 0 1px 0 rgba(255,255,255,.3)}
+.foto-destaque{position:relative;isolation:isolate;display:flex;align-items:center;min-height:560px;padding:clamp(56px,8vw,100px) clamp(24px,7vw,100px);overflow:hidden;border-block:1px solid rgba(201,162,74,.3);background:#090a0b}
+.foto-destaque::before{content:"";position:absolute;inset:0;z-index:-2;background-color:#090a0b;background-image:linear-gradient(90deg,rgba(7,8,9,.98) 0%,rgba(7,8,9,.9) 28%,rgba(7,8,9,.68) 52%,rgba(7,8,9,.10) 100%),url("foto-barbeiro.jpg");background-repeat:no-repeat;background-size:cover,auto 122%;background-position:center,right 25%;transform:scale(1.015);transition:transform 1.1s ease,filter .5s ease}
+.foto-destaque::after{content:"";position:absolute;inset:18px;z-index:-1;border:1px solid rgba(232,191,100,.34);border-radius:22px;pointer-events:none;box-shadow:inset 0 0 70px rgba(0,0,0,.22)}
+.foto-destaque.in::before{transform:scale(1)}
+.barber-content{width:min(100%,600px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.barber-kicker{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#f0d38e;font:600 12px/1.4 var(--s,var(--sans));letter-spacing:.17em;text-transform:uppercase}
+.barber-kicker span{display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,#d6a94d,transparent)}
+.barber-title{max-width:650px;font:900 clamp(48px,8vw,88px)/.91 var(--d,var(--serif));letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.barber-description{max-width:430px;margin:20px 0 28px;color:rgba(255,255,255,.82);font:400 17px/1.7 var(--s,var(--sans))}
+.barber-stamp{position:absolute;right:clamp(34px,8vw,110px);bottom:44px;display:grid;place-items:center;width:78px;height:78px;border:1px solid rgba(240,211,142,.72);border-radius:50%;color:#f0d38e;transform:rotate(-12deg);background:rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+.barber-stamp b{font:700 27px/1 var(--serif,Georgia,serif)}
+.barber-stamp small{font:600 8px/1 var(--s,var(--sans));letter-spacing:.15em}
+:root[data-theme="light"] .foto-destaque::before{filter:brightness(1.08)}
+.ret{background-image:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,0,0,.78) 100%),url("foto-barbeiro.jpg");background-size:cover;background-position:50% 23%;border:1px solid rgba(232,191,100,.52);box-shadow:0 26px 70px rgba(0,0,0,.28)}
+.ret-cap{position:absolute;left:18px;right:18px;bottom:22px;color:#fff;font:600 11px/1.4 var(--s,var(--sans));letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.ret-cap strong{display:block;margin-top:3px;color:#f0d38e;font:800 clamp(24px,4vw,36px)/1 var(--d,var(--serif));letter-spacing:.04em}
+.ret-mark{position:absolute;top:14px;right:14px;padding:7px 10px;border:1px solid rgba(240,211,142,.7);border-radius:999px;color:#f0d38e;background:rgba(5,5,5,.45);font:600 10px/1 var(--s,var(--sans));letter-spacing:.12em;backdrop-filter:blur(6px)}
+@media(max-width:700px){.foto-destaque{min-height:590px;align-items:flex-end;padding:52px 28px 64px}.foto-destaque::before{background-image:linear-gradient(180deg,rgba(6,7,8,.04) 0%,rgba(6,7,8,.14) 30%,rgba(6,7,8,.86) 75%,rgba(6,7,8,.98) 100%),url("foto-barbeiro.jpg");background-size:cover,cover;background-position:center,center 18%}.foto-destaque::after{inset:10px;border-radius:16px}.barber-title{font-size:clamp(44px,13vw,64px)}.barber-description{font-size:15px;margin:16px 0 22px}.barber-stamp{right:26px;top:26px;bottom:auto;width:64px;height:64px}.barber-stamp b{font-size:23px}.barber-kicker{max-width:260px;font-size:10px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.foto-destaque::before,.hero-photo img,.foto img{transition:none!important;transform:none!important}}
+
   </style>
 </head>
 <body>
-  <main class="page">
-    <div class="brand-mark">Patos de Minas 👑</div>
-    <div class="logo-wrap">
-      <img class="main-logo" src="logo-principal.jpg" alt="Logo da Barbearia Jonas" />
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <!-- CENA 1 · ABERTURA -->
+  <header class="hero" id="topo">
+    <div class="hero-photo"><img src="foto-praia.jpg" alt="Retrato do barbeiro Jonas" fetchpriority="high" /></div>
+    <div class="hero-grade"></div>
+    <div class="floresta" id="floresta" aria-hidden="true"></div>
+    <div class="guirlanda" id="guirlanda" aria-hidden="true"></div>
+    <div class="bar bar-top" aria-hidden="true"></div>
+    <div class="bar bar-bottom" aria-hidden="true">Edição de Natal <span id="anoEdicao" style="margin-left:.4em"></span></div>
+
+    <nav class="hero-nav" aria-label="Topo">
+      <a class="marca" href="#topo" aria-label="Barbearia Jonas, voltar ao início">
+        <span class="logo-wrap">
+          <span class="monograma" aria-hidden="true">BJ</span>
+          <img class="main-logo" src="logo-emblema.jpg" alt="Logo da Barbearia Jonas" onerror="this.remove()" />
+        </span>
+        <span class="marca-nome">Barbearia Jonas<small>Tradição &amp; estilo</small></span>
+      </a>
+<details class="nav-menu">
+  <summary>Menu</summary>
+  <div class="nav-dropdown">
+    <a href="#como">Como funciona</a><a href="#precos">Preços</a><a href="#canais">Contato</a><a href="#horarios">Horários</a><a href="#duvidas">Dúvidas</a><a href="#barbeiro">O barbeiro</a>
+  </div>
+</details>
+<button class="btn btn-ghost btn-mini theme-toggle" type="button" data-theme-toggle aria-label="Ativar tema claro" title="Alternar tema claro/escuro"><span aria-hidden="true">◐</span></button>
+      <a class="btn btn-red btn-mini" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Jonas%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
+
+    <div class="hero-copy">
+      <p class="edicao">Natal com estilo</p>
+      <h1>Barbearia Jonas</h1>
+      <p class="subtitulo">Corte preciso. Presença marcante.</p>
+      <p class="contagem" id="contagemNatal" aria-live="polite">🎄 Chegue ao Natal com o corte em dia</p>
+      <div class="acoes">
+        <a class="btn btn-red" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Jonas%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.28 15l-.3-.18-3.02.8.8-2.95-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.1 4.1c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.12.65.48-.04 1.55-.63 1.77-1.24.22-.6.22-1.13.15-1.24-.06-.1-.24-.17-.5-.3-.27-.13-1.55-.77-1.8-.86-.24-.09-.42-.13-.6.13-.17.26-.68.86-.83 1.03-.15.18-.3.2-.57.07-.26-.13-1.1-.4-2.1-1.3-.77-.69-1.3-1.55-1.45-1.8-.15-.27-.02-.4.12-.54.12-.12.26-.3.4-.46.13-.15.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.6-1.43-.82-1.96-.2-.5-.42-.43-.6-.44h-.5Z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <button class="btn btn-ghost" type="button" data-abrir-precos aria-haspopup="dialog">Ver tabela de preços</button>
+      </div>
     </div>
-    <p class="eyebrow">Barbearia premium</p>
-    <h1>Barbearia Jonas</h1>
-    <p class="subtitle">Corte preciso. Presença marcante.</p>
-    <div class="ornament" aria-hidden="true">✦</div>
-    <p class="desc">Cuidado nos detalhes, bons cortes e atendimento de qualidade. Fale com a gente ou encontre a barbearia pelos canais abaixo.</p>
+    <a class="role" href="#como">Role e veja como funciona</a>
+  </header>
 
-    <section class="links" aria-label="Canais e informações da barbearia">
-      <a class="link" href="https://wa.me/553497303352" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Barbearia Jonas pelo WhatsApp">
-        <img class="icon" src="https://i.postimg.cc/SKsgc7f3/c4d3ed9d48ee3d92225b3545813d8bb6.jpg" alt="" />
-        <span class="content">
-          <span class="name">Agende pelo WhatsApp</span>
-          <span class="hint">+55 34 9730-3352 · Fale agora</span>
-        </span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-
-      <a class="link" href="https://www.instagram.com/jhonny_santos.77?igsi=MWYzcXhudTd5emJraA==" target="_blank" rel="noopener noreferrer" aria-label="Acompanhe a Barbearia Jonas no Instagram">
-        <img class="icon" src="https://i.postimg.cc/3xw5NGzw/ae599d8043cac580437e26da1f8c8aeb.jpg" alt="" />
-        <span class="content">
-          <span class="name">Instagram</span>
-          <span class="hint">@jhonny_santos.77 · Veja nosso trabalho</span>
-        </span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-
-      <a class="link" href="https://maps.app.goo.gl/u8V13fW5ePgpX1Ws8?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Ver localização da Barbearia Jonas no Google Maps">
-        <img class="icon" src="https://i.postimg.cc/4xX45nM5/3b9785234a0c54c34b39dcea0c0e624c.jpg" alt="" />
-        <span class="content">
-          <span class="name">Como chegar</span>
-          <span class="hint">Google Maps · Ver localização e rota</span>
-        </span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-
-      <button class="link price-button" type="button" onclick="abrirPrecos()" aria-haspopup="dialog">
-        <span class="icon" aria-hidden="true" style="display:grid;place-items:center;color:var(--accent-light);font-family:Georgia,serif;font-size:25px;">R$</span>
-        <span class="content">
-          <span class="name">Tabela de preços</span>
-          <span class="hint">Confira nossos serviços e valores</span>
-        </span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </button>
+  <main>
+    <!-- CENA 2 · COMO FUNCIONA -->
+    <section class="cena" id="como" aria-labelledby="t-como">
+      <div class="miolo">
+        <div class="titulo-cena rv">
+          <span class="estrela" aria-hidden="true">✦</span>
+          <h2 id="t-como">Da porta à cadeira, em três passos</h2>
+          <p>Aqui não precisa agendar. O atendimento é por ordem de chegada: chegou, pegou sua vez.</p>
+        </div>
+        <div class="takes">
+          <article class="take rv">
+            <p class="take-n">Passo 1</p>
+            <h3>Escolha o serviço</h3>
+            <p>Veja os serviços e valores. Assim você já chega sabendo o que quer.</p>
+            <a class="link-texto" href="#precos">Ver os preços</a>
+          </article>
+          <article class="take rv">
+            <p class="take-n">Passo 2</p>
+            <h3>Veja se estamos abertos</h3>
+            <p>Confira o horário de hoje e o status em tempo real, para não chegar com a barbearia fechada.</p>
+            <a class="link-texto" href="#horarios">Ver horários</a>
+          </article>
+          <article class="take rv">
+            <p class="take-n">Passo 3</p>
+            <h3>Chegue e pegue sua vez</h3>
+            <p>É só aparecer e aguardar. Quem chega primeiro é atendido primeiro. Use o mapa para ver o caminho.</p>
+            <a class="link-texto" href="https://maps.app.goo.gl/u8V13fW5ePgpX1Ws8?g_st=ac" target="_blank" rel="noopener noreferrer">Ver rota no mapa</a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="horarioBox" aria-live="polite" aria-label="Horário de funcionamento">
-      <p class="hours-label">HORÁRIO DE FUNCIONAMENTO</p>
-      <p id="statusHorario">VERIFICANDO...</p>
-      <p id="proximoHorario"></p>
+    <!-- CENA · PREÇOS -->
+    <section class="cena alt" id="precos" aria-labelledby="t-precos">
+      <div class="miolo">
+        <div class="titulo-cena rv">
+          <span class="estrela" aria-hidden="true">✦</span>
+          <h2 id="t-precos">Quanto custa</h2>
+          <p>Valores por serviço. Fazendo cabelo e barba juntos, você economiza R$ 10,00.</p>
+        </div>
+        <div class="cardapio rv">
+          <div class="preco"><span class="preco-nome">Corte de cabelo</span><span class="preco-pontos" aria-hidden="true"></span><span class="preco-valor">R$ 35,00</span></div>
+          <div class="preco"><span class="preco-nome">Barba</span><span class="preco-pontos" aria-hidden="true"></span><span class="preco-valor">R$ 35,00</span></div>
+          <div class="preco combo"><span class="preco-nome">Combo<small>Cabelo e barba</small></span><span class="preco-pontos" aria-hidden="true"></span><span class="preco-valor">R$ 60,00</span></div>
+          <div class="preco"><span class="preco-nome">Pezinho</span><span class="preco-pontos" aria-hidden="true"></span><span class="preco-valor">R$ 15,00</span></div>
+          <div class="preco"><span class="preco-nome">Risquinho<small>Cada lado</small></span><span class="preco-pontos" aria-hidden="true"></span><span class="preco-valor">R$ 10,00</span></div>
+          <div class="preco-acao"><button class="btn btn-ghost" type="button" data-abrir-precos aria-haspopup="dialog">Ver a tabela completa</button></div>
+        </div>
+      </div>
     </section>
 
-    <footer><span>Barbearia Jonas</span><br />Estilo que fala por você.<br />© <span id="anoAtual"></span> Barbearia Jonas</footer>
+    <!-- CENA 3 · CANAIS -->
+    <section class="cena" id="canais" aria-labelledby="t-canais">
+      <div class="miolo">
+        <div class="titulo-cena rv">
+          <span class="estrela" aria-hidden="true">✦</span>
+          <h2 id="t-canais">Fale com a gente</h2>
+          <p>Cada canal tem um uso. Escolha o que combina com o que você precisa agora.</p>
+        </div>
+        <div class="canais">
+          <a class="canal destaque rv" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Jonas%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Barbearia Jonas pelo WhatsApp">
+            <span class="canal-icone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.28 15l-.3-.18-3.02.8.8-2.95-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.1 4.1c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.12.65.48-.04 1.55-.63 1.77-1.24.22-.6.22-1.13.15-1.24-.06-.1-.24-.17-.5-.3-.27-.13-1.55-.77-1.8-.86-.24-.09-.42-.13-.6.13-.17.26-.68.86-.83 1.03-.15.18-.3.2-.57.07-.26-.13-1.1-.4-2.1-1.3-.77-.69-1.3-1.55-1.45-1.8-.15-.27-.02-.4.12-.54.12-.12.26-.3.4-.46.13-.15.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.6-1.43-.82-1.96-.2-.5-.42-.43-.6-.44h-.5Z"/></svg></span>
+            <span class="canal-texto">
+              <span class="canal-nome">Fale pelo WhatsApp</span>
+              <span class="canal-desc">Tire dúvidas sobre serviços, valores e horários.</span>
+              <span class="canal-dado">+55 34 9730-3352</span>
+            </span>
+            <span class="canal-seta" aria-hidden="true">›</span>
+          </a>
+
+          <a class="canal rv" href="https://www.instagram.com/jhonny_santos.77?igsi=MWYzcXhudTd5emJraA==" target="_blank" rel="noopener noreferrer" aria-label="Ver o Instagram da Barbearia Jonas">
+            <span class="canal-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="canal-texto">
+              <span class="canal-nome">Instagram</span>
+              <span class="canal-desc">Veja cortes e resultados reais antes de escolher o seu.</span>
+              <span class="canal-dado">@jhonny_santos.77</span>
+            </span>
+            <span class="canal-seta" aria-hidden="true">›</span>
+          </a>
+
+          <a class="canal rv" href="https://maps.app.goo.gl/u8V13fW5ePgpX1Ws8?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Ver como chegar à Barbearia Jonas no Google Maps">
+            <span class="canal-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.6"/></svg></span>
+            <span class="canal-texto">
+              <span class="canal-nome">Como chegar</span>
+              <span class="canal-desc">Abre o Google Maps com a localização e a rota até a barbearia.</span>
+              <span class="canal-dado">Google Maps</span>
+            </span>
+            <span class="canal-seta" aria-hidden="true">›</span>
+          </a>
+
+          <button class="canal rv" type="button" data-abrir-precos aria-haspopup="dialog">
+            <span class="canal-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12.2V4h8.2l9.5 9.5a1.6 1.6 0 0 1 0 2.3l-5 5a1.6 1.6 0 0 1-2.3 0L3 12.2Z"/><circle cx="7.6" cy="8.6" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+            <span class="canal-texto">
+              <span class="canal-nome">Tabela de preços</span>
+              <span class="canal-desc">A tabela completa de serviços e valores, em imagem.</span>
+              <span class="canal-dado">Toque para abrir</span>
+            </span>
+            <span class="canal-seta" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 4 · HORÁRIOS -->
+    <section class="cena alt" id="horarios" aria-labelledby="t-horarios">
+      <div class="miolo">
+        <div class="titulo-cena rv">
+          <span class="estrela" aria-hidden="true">✦</span>
+          <h2 id="t-horarios">Estamos abertos agora?</h2>
+          <p>O status abaixo se atualiza sozinho, no horário de Brasília.</p>
+        </div>
+        <div class="horarios">
+          <div class="agora rv" aria-live="polite" aria-label="Situação atual da barbearia">
+            <p class="agora-rotulo">Neste momento estamos</p>
+            <p id="statusHorario">Verificando…</p>
+            <p id="proximoHorario"></p>
+            <p class="aviso-natal">Em datas de Natal e Ano Novo os horários podem mudar. Confirme pelo WhatsApp antes de ir.</p>
+          </div>
+          <table class="tabela rv" aria-label="Horários de funcionamento por dia da semana">
+            <tbody id="tabelaHorarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 5 · DÚVIDAS -->
+    <section class="cena" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="miolo">
+        <div class="titulo-cena rv">
+          <span class="estrela" aria-hidden="true">✦</span>
+          <h2 id="t-duvidas">Dúvidas rápidas</h2>
+        </div>
+        <div class="duvidas rv">
+          <details>
+            <summary>Preciso agendar?</summary>
+            <p>Não. O atendimento é por ordem de chegada: é só vir e aguardar a sua vez. Se tiver alguma dúvida, chame no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Quais dias e horários vocês atendem?</summary>
+            <p>De terça a sexta, das 08:00 às 11:00 e das 13:00 às 19:00. Aos sábados, das 07:30 às 14:00. Domingo e segunda estamos fechados.</p>
+          </details>
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Corte de cabelo e barba custam R$ 35,00 cada. O combo cabelo e barba sai por R$ 60,00. Pezinho é R$ 15,00 e o risquinho, R$ 10,00 cada lado.</p>
+          </details>
+          <details>
+            <summary>Onde fica a barbearia?</summary>
+            <p>Toque em “Como chegar” para abrir o Google Maps com a localização e a rota a partir de onde você está.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA FINAL -->
+    
+    <section class="foto-destaque rv" id="barbeiro" aria-labelledby="tituloBarbeiro">
+      <div class="barber-content">
+        <p class="barber-kicker"><span aria-hidden="true"></span>Barbeiro Jonas · atendimento por ordem de chegada</p>
+        <h2 class="barber-title" id="tituloBarbeiro">Seu corte.<br />Sua assinatura.</h2>
+        <p class="barber-description">Precisão na navalha, atenção em cada detalhe e um visual feito para combinar com você.</p>
+        <a class="btn btn-red" href="#precos">Descobrir os serviços <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="barber-stamp" aria-hidden="true"><b>BJ</b><small>EST. 2027</small></span>
+    </section>
+
+    <section class="final">
+      <div class="miolo rv">
+        <img class="logo-final" src="logo-nome.jpg" alt="Barbearia Jonas" onerror="this.remove()" />
+        <p class="final-frase">Feliz Natal e boas festas!</p>
+        <p>Venha cortar o cabelo e comece as festas com o visual em dia.</p>
+        <a class="btn btn-red" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Jonas%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+        <footer><span>Barbearia Jonas</span><br />Estilo que fala por você.<br />© <span id="anoAtual"></span> Barbearia Jonas</footer>
+      </div>
+    </section>
   </main>
 
-  <div id="modalPrecos" class="modal" role="dialog" aria-modal="true" aria-label="Tabela de preços" aria-hidden="true" onclick="fecharAoFundo(event)">
+  <a class="btn btn-red flutuante" id="flutuante" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Jonas%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.28 15l-.3-.18-3.02.8.8-2.95-.2-.31A8.1 8.1 0 0 1 12.04 3.8Z"/></svg>
+    WhatsApp
+  </a>
+
+  <!-- TABELA DE PREÇOS -->
+  <div id="modalPrecos" class="modal" role="dialog" aria-modal="true" aria-label="Tabela de preços" aria-hidden="true">
     <div class="modal-panel">
-      <button class="modal-close" type="button" onclick="fecharPrecos()">← Voltar</button>
-      <img class="price-image" src="precos.png" alt="Tabela de preços da Barbearia Jonas" />
+      <button class="btn btn-ghost btn-mini modal-close" type="button" id="fecharPrecos">← Voltar</button>
+      <span class="modal-titulo" aria-hidden="true">Tabela de preços</span>
+      <img class="price-image" id="imgPrecos" src="precos.jpg" alt="Tabela de preços da Barbearia Jonas" />
+      <div class="sem-preco" id="semPreco" hidden>
+        <p>A tabela de preços não pôde ser carregada agora. Peça os valores direto pelo WhatsApp.</p>
+        <a class="btn btn-red" href="https://wa.me/553497303352?text=Ol%C3%A1!%20Pode%20me%20passar%20a%20tabela%20de%20pre%C3%A7os%3F" target="_blank" rel="noopener noreferrer">Pedir valores no WhatsApp</a>
+      </div>
     </div>
   </div>
 
+  <button class="btn voltar-topo" type="button" data-back-to-top aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+
   <script>
-    const modalPrecos = document.getElementById("modalPrecos");
+    document.documentElement.classList.add("js");
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function abrirPrecos() {
-      modalPrecos.classList.add("is-open");
-      modalPrecos.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      modalPrecos.querySelector(".modal-close").focus();
-    }
-
-    function fecharPrecos() {
-      modalPrecos.classList.remove("is-open");
-      modalPrecos.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      document.querySelector(".price-button").focus();
-    }
-
-    function fecharAoFundo(event) {
-      if (event.target === modalPrecos) fecharPrecos();
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modalPrecos.classList.contains("is-open")) fecharPrecos();
+    /* ---------- relógio de Brasília ---------- */
+    const fmtSP = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo", weekday: "short", year: "numeric", month: "numeric",
+      day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23"
     });
+    function agoraSP() {
+      const p = {};
+      fmtSP.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+      const dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return {
+        dia: dias[p.weekday], min: (+p.hour) * 60 + (+p.minute),
+        ano: +p.year, mes: +p.month, diaMes: +p.day
+      };
+    }
+
+    /* ---------- horários de funcionamento (minutos desde 00:00) ---------- */
+    const AGENDA = {
+      0: [], 1: [],
+      2: [[480, 660], [780, 1140]], 3: [[480, 660], [780, 1140]],
+      4: [[480, 660], [780, 1140]], 5: [[480, 660], [780, 1140]],
+      6: [[450, 840]]
+    };
+    const NOMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+
+    function montarTabela() {
+      const corpo = document.getElementById("tabelaHorarios");
+      const hoje = agoraSP().dia;
+      corpo.innerHTML = "";
+      [2, 3, 4, 5, 6, 0, 1].forEach(d => {
+        const tr = document.createElement("tr");
+        if (d === hoje) tr.className = "hoje";
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = NOMES[d];
+        const td = document.createElement("td");
+        if (AGENDA[d].length) td.textContent = AGENDA[d].map(([a, b]) => hhmm(a) + "–" + hhmm(b)).join("  ·  ");
+        else { td.textContent = "Fechado"; td.className = "fechado"; }
+        tr.append(th, td);
+        corpo.appendChild(tr);
+      });
+    }
+
+    function duracao(min) {
+      const h = Math.floor(min / 60), m = min % 60;
+      return h ? `${h}h${m ? " " + m + "min" : ""}` : `${m}min`;
+    }
 
     function atualizarHorario() {
-      const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-      const dia = agora.getDay();
-      const total = agora.getHours() * 60 + agora.getMinutes();
-      let aberto = false;
-      let proximo = "";
-
-      if (dia >= 2 && dia <= 5) {
-        if (total >= 480 && total < 660) aberto = true;
-        if (total >= 780 && total < 1140) aberto = true;
-        if (total >= 660 && total < 780) proximo = "Retornamos às 13:00";
-      } else if (dia === 6 && total >= 450 && total < 840) {
-        aberto = true;
-      }
-
-      const nomes = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-      if (!aberto && !proximo) {
-        const prox = new Date(agora);
-        if (dia === 0) prox.setDate(prox.getDate() + 2);
-        else if (dia === 1) prox.setDate(prox.getDate() + 1);
-        else if (dia >= 2 && dia <= 5 && total >= 1140) prox.setDate(prox.getDate() + 1);
-        else if (dia === 6) prox.setDate(prox.getDate() + 3);
-        else prox.setDate(prox.getDate() + 1);
-        prox.setHours(8, 0, 0, 0);
-        if (prox.getDay() === 6) prox.setHours(7, 30, 0, 0);
-        const diff = prox - agora;
-        const h = Math.floor(diff / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        proximo = `Abrimos em ${h}h ${m}min (${nomes[prox.getDay()]} às ${String(prox.getHours()).padStart(2, "0")}:${String(prox.getMinutes()).padStart(2, "0")})`;
-      }
-
+      const t = agoraSP();
       const status = document.getElementById("statusHorario");
-      status.textContent = aberto ? "ABERTO" : "FECHADO";
-      status.style.color = aberto ? "#8bc798" : "#d4a27d";
-      document.getElementById("proximoHorario").textContent = proximo || "Atendimento disponível agora";
+      const prox = document.getElementById("proximoHorario");
+      const atual = AGENDA[t.dia].find(([a, b]) => t.min >= a && t.min < b);
+
+      if (atual) {
+        status.textContent = "Estamos trabalhando";
+        status.style.color = "#8fd19e";
+        const falta = atual[1] - t.min;
+        prox.textContent = `Atendemos até ${hhmm(atual[1])} (faltam ${duracao(falta)})`;
+        return;
+      }
+
+      status.textContent = "Não estamos trabalhando no momento";
+      status.style.color = "#f0a98a";
+      for (let off = 0; off <= 7; off++) {
+        const d = (t.dia + off) % 7;
+        const faixa = AGENDA[d].find(([a]) => off > 0 || a > t.min);
+        if (!faixa) continue;
+        const falta = off * 1440 + faixa[0] - t.min;
+        const quando = off === 0 ? "hoje" : off === 1 ? "amanhã" : NOMES[d];
+        prox.textContent = `Abrimos ${quando} às ${hhmm(faixa[0])}` + (falta < 1440 ? ` (em ${duracao(falta)})` : "");
+        return;
+      }
     }
 
-    document.getElementById("anoAtual").textContent = new Date().getFullYear();
+    /* ---------- contagem para o Natal ---------- */
+    function contagemNatal() {
+      const t = agoraSP();
+      const el = document.getElementById("contagemNatal");
+      const hojeUTC = Date.UTC(t.ano, t.mes - 1, t.diaMes);
+      const natal = Date.UTC(t.ano, 11, 25);
+      const dias = Math.round((natal - hojeUTC) / 86400000);
+      if (t.mes === 12 && dias > 1) el.innerHTML = `🎄 Faltam <b>${dias} dias</b> para o Natal. Venha cortar sem pressa`;
+      else if (t.mes === 12 && dias === 1) el.innerHTML = "🎄 <b>Amanhã é Natal.</b> Confira se estamos abertos";
+      else if (t.mes === 12 && dias === 0) el.innerHTML = "🎅 <b>Feliz Natal!</b> Boas festas";
+      else if (t.mes === 12) el.innerHTML = "✨ <b>Boas festas</b> e um ótimo Ano Novo";
+      else el.innerHTML = "🎄 Chegue às festas com o corte em dia";
+    }
+
+    /* ---------- tabela de preços ---------- */
+    const modal = document.getElementById("modalPrecos");
+    const btnFechar = document.getElementById("fecharPrecos");
+    let focoAnterior = null;
+
+    function abrirPrecos() {
+      focoAnterior = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      btnFechar.focus();
+    }
+    function fecharPrecos() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (focoAnterior) focoAnterior.focus();
+    }
+    document.querySelectorAll("[data-abrir-precos]").forEach(b => b.addEventListener("click", abrirPrecos));
+    btnFechar.addEventListener("click", fecharPrecos);
+    modal.addEventListener("click", e => { if (e.target === modal) fecharPrecos(); });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") fecharPrecos();
+      if (e.key === "Tab") {
+        const focaveis = [...modal.querySelectorAll("button, a[href]")].filter(el => el.offsetParent !== null);
+        const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+      }
+    });
+    document.getElementById("imgPrecos").addEventListener("error", function () {
+      this.remove();
+      document.getElementById("semPreco").hidden = false;
+    });
+
+    /* ---------- floresta de pinheiros (silhueta) ---------- */
+    function pinheiros() {
+      const alturas = [70, 46, 88, 54, 76, 40, 84, 58, 66];
+      const larg = 46;
+      const W = alturas.length * larg, H = 100;
+      let formas = "";
+      alturas.forEach((h, i) => {
+        const cx = i * larg + larg / 2, w = h * 0.46, b = H;
+        const L = [[0, h], [.46, h * .62], [.2, h * .62], [.72, h * .3], [.36, h * .3], [1, h * .04]];
+        const pts = L.map(([fx, fy]) => `${(cx - w * fx).toFixed(1)},${(b - fy).toFixed(1)}`);
+        const dir = L.slice().reverse().map(([fx, fy]) => `${(cx + w * fx).toFixed(1)},${(b - fy).toFixed(1)}`);
+        formas += `<polygon points="${pts.concat(dir).join(" ")}"/><rect x="${cx - 2}" y="${b - 6}" width="4" height="6"/>`;
+      });
+      formas += `<rect x="0" y="${H - 3}" width="${W}" height="3"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="#07110c">${formas}</svg>`;
+      document.getElementById("floresta").style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+    }
+
+    /* ---------- pisca-pisca ---------- */
+    function guirlanda() {
+      const box = document.getElementById("guirlanda");
+      const w = box.clientWidth || window.innerWidth;
+      const NS = "http://www.w3.org/2000/svg";
+      const cores = ["#ff4b5c", "#ffc857", "#4be08a", "#fff1cf", "#ff7a59"];
+      const seg = Math.max(3, Math.round(w / 150));
+      const sw = w / seg, topo = 0, queda = 26;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${w} 70`);
+      svg.setAttribute("preserveAspectRatio", "none");
+      let k = 0;
+      for (let i = 0; i < seg; i++) {
+        const x0 = i * sw, x1 = x0 + sw, cx = (x0 + x1) / 2, cy = topo + queda * 2;
+        const fio = document.createElementNS(NS, "path");
+        fio.setAttribute("d", `M${x0},${topo} Q${cx},${cy} ${x1},${topo}`);
+        fio.setAttribute("class", "fio");
+        svg.appendChild(fio);
+        for (let j = 1; j <= 3; j++) {
+          const tt = j / 4, u = 1 - tt;
+          const x = u * u * x0 + 2 * u * tt * cx + tt * tt * x1;
+          const y = u * u * topo + 2 * u * tt * cy + tt * tt * topo;
+          const cor = cores[k % cores.length];
+          const g = document.createElementNS(NS, "g");
+          const base = document.createElementNS(NS, "rect");
+          base.setAttribute("x", x - 2); base.setAttribute("y", y - 1); base.setAttribute("width", 4); base.setAttribute("height", 5);
+          base.setAttribute("fill", "#0b0f0c");
+          const bulbo = document.createElementNS(NS, "ellipse");
+          bulbo.setAttribute("cx", x); bulbo.setAttribute("cy", y + 9); bulbo.setAttribute("rx", 4.2); bulbo.setAttribute("ry", 6);
+          bulbo.setAttribute("fill", cor);
+          bulbo.setAttribute("class", "bulbo");
+          bulbo.style.setProperty("--c", cor);
+          bulbo.style.animationDelay = (-(k * 0.55) % 2.6).toFixed(2) + "s";
+          g.append(base, bulbo);
+          svg.appendChild(g);
+          k++;
+        }
+      }
+      box.innerHTML = "";
+      box.appendChild(svg);
+    }
+
+    /* ---------- neve ---------- */
+    function neve() {
+      if (reduzMovimento) return;
+      const c = document.getElementById("neve");
+      const ctx = c.getContext("2d");
+      let W, H, flocos = [], rodando = true;
+      function medir() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        c.width = W * dpr; c.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.max(38, Math.min(110, Math.round(W * H / 15000)));
+        flocos = Array.from({ length: n }, () => novo(true));
+      }
+      function novo(inicial) {
+        const prof = Math.random();
+        return {
+          x: Math.random() * W, y: inicial ? Math.random() * H : -10,
+          r: .8 + prof * 2.6, v: .35 + prof * 1.1, fase: Math.random() * 6.28,
+          amp: .3 + Math.random() * .7, a: .25 + prof * .6
+        };
+      }
+      function quadro() {
+        if (!rodando) return;
+        ctx.clearRect(0, 0, W, H);
+        for (const f of flocos) {
+          f.y += f.v; f.fase += .012;
+          f.x += Math.sin(f.fase) * f.amp;
+          if (f.y > H + 10 || f.x < -20 || f.x > W + 20) Object.assign(f, novo(false), { x: Math.random() * W });
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+          ctx.arc(f.x, f.y, f.r, 0, 6.283);
+          ctx.fill();
+        }
+        requestAnimationFrame(quadro);
+      }
+      document.addEventListener("visibilitychange", () => {
+        rodando = !document.hidden;
+        if (rodando) requestAnimationFrame(quadro);
+      });
+      window.addEventListener("resize", medir);
+      medir();
+      requestAnimationFrame(quadro);
+    }
+
+    /* ---------- cenas que entram ao rolar + botão flutuante ---------- */
+    function observar() {
+      const itens = document.querySelectorAll(".rv");
+      if (!("IntersectionObserver" in window)) { itens.forEach(i => i.classList.add("in")); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+      itens.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
+
+      const flut = document.getElementById("flutuante");
+      const hero = document.getElementById("topo");
+      new IntersectionObserver(([e]) => flut.classList.toggle("visivel", !e.isIntersecting), { threshold: 0 }).observe(hero);
+    }
+
+    /* ---------- iniciar ---------- */
+    const ano = agoraSP().ano;
+    document.getElementById("anoAtual").textContent = ano;
+    document.getElementById("anoEdicao").textContent = ano;
+    pinheiros();
+    guirlanda();
+    let tRedim;
+    window.addEventListener("resize", () => { clearTimeout(tRedim); tRedim = setTimeout(guirlanda, 200); });
+    montarTabela();
     atualizarHorario();
-    setInterval(atualizarHorario, 60000);
+    contagemNatal();
+    setInterval(() => { atualizarHorario(); montarTabela(); contagemNatal(); }, 60000);
+    neve();
+    observar();
+
+    /* ---------- tema claro/escuro, efeitos de ponteiro e navegação ---------- */
+    (() => {
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const themeKey = "barbearia-jonas-theme";
+      let saved = "dark";
+      try { saved = localStorage.getItem(themeKey) || "dark"; } catch (_) {}
+      const setTheme = theme => {
+        root.dataset.theme = theme;
+        const light = theme === "light";
+        document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+          button.setAttribute("aria-label", light ? "Ativar tema escuro" : "Ativar tema claro");
+          button.setAttribute("aria-pressed", String(light));
+          button.title = light ? "Ativar tema escuro" : "Ativar tema claro";
+        });
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = light ? "#f7f4ed" : (root.dataset.originalThemeColor || "#07110c");
+        try { localStorage.setItem(themeKey, theme); } catch (_) {}
+      };
+      const initialMeta = document.querySelector('meta[name="theme-color"]');
+      if (initialMeta && !root.dataset.originalThemeColor) root.dataset.originalThemeColor = initialMeta.content;
+      setTheme(saved === "light" ? "light" : "dark");
+      document.addEventListener("click", event => {
+        const toggle = event.target.closest("[data-theme-toggle]");
+        if (toggle) setTheme(root.dataset.theme === "light" ? "dark" : "light");
+        const top = event.target.closest("[data-back-to-top]");
+        if (top) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        const menuLink = event.target.closest(".nav-dropdown a");
+        if (menuLink) document.querySelectorAll(".nav-menu[open]").forEach(menu => menu.removeAttribute("open"));
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") document.querySelectorAll(".nav-menu[open]").forEach(menu => menu.removeAttribute("open"));
+      });
+
+      const spotlight = document.querySelector(".cursor-spotlight");
+      const cursor = document.querySelector(".custom-cursor");
+      const finePointer = window.matchMedia("(pointer:fine)").matches;
+      if (finePointer) {
+        root.classList.add("has-custom-cursor");
+        let frame = 0, px = -500, py = -500;
+        window.addEventListener("pointermove", event => {
+          px = event.clientX; py = event.clientY;
+          if (!frame) frame = requestAnimationFrame(() => {
+            root.style.setProperty("--pointer-x", px + "px");
+            root.style.setProperty("--pointer-y", py + "px");
+            if (cursor) { cursor.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%)`; cursor.style.opacity = "1"; }
+            if (spotlight) spotlight.classList.add("is-active");
+            frame = 0;
+          });
+        }, { passive: true });
+        window.addEventListener("pointerout", event => {
+          if (!event.relatedTarget && cursor) cursor.style.opacity = "0";
+        });
+        document.addEventListener("pointerover", event => {
+          const interactive = event.target.closest("a,button,summary,[role='button']");
+          if (cursor) cursor.classList.toggle("is-hover", !!interactive);
+        }, { passive: true });
+
+        if (!reducedMotion) {
+          document.querySelectorAll(".btn").forEach(button => {
+            button.classList.add("magnetic");
+            button.addEventListener("pointermove", event => {
+              const rect = button.getBoundingClientRect();
+              button.style.setProperty("--mag-x", ((event.clientX - rect.left - rect.width / 2) * .13).toFixed(1) + "px");
+              button.style.setProperty("--mag-y", ((event.clientY - rect.top - rect.height / 2) * .13).toFixed(1) + "px");
+            });
+            button.addEventListener("pointerleave", () => {
+              button.style.setProperty("--mag-x", "0px"); button.style.setProperty("--mag-y", "0px");
+            });
+          });
+          document.querySelectorAll(".take,.cardapio,.canal,.srv,.card,.agora,.bloco").forEach(card => {
+            card.classList.add("tilt-card");
+            card.addEventListener("pointermove", event => {
+              const rect = card.getBoundingClientRect();
+              const dx = (event.clientX - rect.left) / rect.width - .5;
+              const dy = (event.clientY - rect.top) / rect.height - .5;
+              card.style.setProperty("--tilt-x", (-dy * 4).toFixed(2) + "deg");
+              card.style.setProperty("--tilt-y", (dx * 5).toFixed(2) + "deg");
+              card.classList.add("tilt-active");
+            });
+            card.addEventListener("pointerleave", () => {
+              card.style.setProperty("--tilt-x", "0deg"); card.style.setProperty("--tilt-y", "0deg");
+              card.classList.remove("tilt-active");
+            });
+          });
+        }
+      }
+
+      const backTop = document.querySelector("[data-back-to-top]");
+      let scrollFrame = 0;
+      const updateScrollControls = () => {
+        if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 420);
+        scrollFrame = 0;
+      };
+      window.addEventListener("scroll", () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollControls);
+      }, { passive: true });
+      updateScrollControls();
+
+      const heroNav = document.querySelector(".hero-nav");
+      const hero = document.querySelector(".hero#topo");
+      if (heroNav && hero) {
+        const sticky = heroNav.cloneNode(true);
+        sticky.classList.add("sticky-nav");
+        sticky.removeAttribute("id");
+        sticky.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+        sticky.setAttribute("aria-label", "Navegação fixa");
+        document.body.appendChild(sticky);
+        const updateSticky = () => sticky.classList.toggle("is-visible", window.scrollY > Math.max(260, hero.offsetHeight - 100));
+        window.addEventListener("scroll", updateSticky, { passive: true });
+        window.addEventListener("resize", updateSticky, { passive: true });
+        updateSticky();
+      }
+    })();
   </script>
 </body>
 </html>
